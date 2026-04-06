@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Buzz Custom Fence - Premium custom fencing solutions in Dallas, TX. Wood, iron, chain link, vinyl fences and gate installation.">
+    <meta name="theme-color" content="#2c3e50">
+    <title>Buzz Custom Fence - Dallas TX | Custom Fencing Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: #2c3e50;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        button {
+            font-family: 'Lato', sans-serif;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: #2c3e50;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #27ae60;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #27ae60;
+        }
+
+        .phone-nav {
+            color: #e67e22;
+            font-weight: 700;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="1200" height="600" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: #ecf0f1;
+        }
+
+        .cta-button {
+            background-color: #e67e22;
+            color: white;
+            padding: 16px 40px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .cta-button:hover {
+            background-color: #d35400;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(230, 126, 34, 0.3);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 20px;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 60px;
+            color: #2c3e50;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: #27ae60;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: #34495e;
+            color: white;
+            padding: 40px 30px;
+            border-radius: 6px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .service-card.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(39, 174, 96, 0.2);
+        }
+
+        .service-icon {
+            font-size: 48px;
+            color: #27ae60;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: #ecf0f1;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* Why Choose Us */
+        .why-choose {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, white 100%);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .why-item {
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .why-item.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .why-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: #27ae60;
+            margin-bottom: 15px;
+        }
+
+        .why-item h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .why-item p {
+            color: #555;
+            font-size: 15px;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 80px 20px;
+            background-color: white;
+        }
+
+        .process-timeline {
+            max-width: 900px;
+            margin: 50px auto;
+            position: relative;
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background-color: #27ae60;
+        }
+
+        .process-step {
+            margin-bottom: 50px;
+            position: relative;
+            width: 50%;
+        }
+
+        .process-step:nth-child(odd) {
+            margin-left: 0;
+            text-align: right;
+            padding-right: 50px;
+        }
+
+        .process-step:nth-child(even) {
+            margin-left: 50%;
+            text-align: left;
+            padding-left: 50px;
+        }
+
+        .process-step::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #27ae60;
+            border: 4px solid white;
+            border-radius: 50%;
+            top: 0;
+            box-shadow: 0 0 0 4px #2c3e50;
+        }
+
+        .process-step:nth-child(odd)::before {
+            right: -62px;
+        }
+
+        .process-step:nth-child(even)::before {
+            left: -62px;
+        }
+
+        .process-content {
+            background-color: #34495e;
+            color: white;
+            padding: 30px;
+            border-radius: 6px;
+        }
+
+        .process-content h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #27ae60;
+        }
+
+        .process-content p {
+            font-size: 14px;
+            color: #ecf0f1;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, white 100%);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 50px auto;
+        }
+
+        .review-card {
+            background-color: white;
+            padding: 30px;
+            border-left: 4px solid #27ae60;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .review-card.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .review-stars {
+            color: #e67e22;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .review-text {
+            color: #555;
+            font-size: 15px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .review-author {
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 20px;
+            background-color: white;
+        }
+
+        .contact-wrapper {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ecf0f1;
+            border-radius: 4px;
+            font-family: 'Lato', sans-serif;
+            font-size: 15px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #27ae60;
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background-color: #e67e22;
+            color: white;
+            padding: 14px 35px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 4px;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background-color: #d35400;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 50px 20px 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: #27ae60;
+        }
+
+        .footer-section p {
+            color: #ecf0f1;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .footer-section a {
+            color: #ecf0f1;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .footer-section a:hover {
+            color: #27ae60;
+        }
+
+        .footer-phone {
+            color: #e67e22;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #34495e;
+            padding-top: 25px;
+            text-align: center;
+            color: #95a5a6;
+            font-size: 13px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .process-timeline::before {
+                left: 20px;
+            }
+
+            .process-step,
+            .process-step:nth-child(odd),
+            .process-step:nth-child(even) {
+                width: 100%;
+                text-align: left;
+                padding-left: 60px;
+                margin-left: 0;
+            }
+
+            .process-step::before,
+            .process-step:nth-child(odd)::before,
+            .process-step:nth-child(even)::before {
+                left: -42px;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                height: 60px;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .phone-nav {
+                font-size: 14px;
+            }
+
+            .hero {
+                padding: 80px 20px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .section-title {
+                font-size: 26px;
+                margin-bottom: 40px;
+            }
+
+            .services {
+                padding: 60px 20px;
+            }
+
+            .services-grid {
+                gap: 20px;
+            }
+
+            .service-card {
+                padding: 25px 20px;
+            }
+
+            .process-step {
+                padding-left: 50px;
+            }
+
+            .process-step::before,
+            .process-step:nth-child(odd)::before,
+            .process-step:nth-child(even)::before {
+                left: -37px;
+            }
+
+            .process-timeline::before {
+                left: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">BUZZ FENCE</div>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#why">Why Us</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="phone-nav">
+                <a href="tel:+19723704000">(972) 370-4000</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Premium Custom Fencing Solutions</h1>
+            <p>Professional fence installation and repair services for Dallas homes and businesses</p>
+            <a href="#contact" class="cta-button">Get Your Free Quote</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Fencing Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">|</div>
+                    <h3>Wood Fence</h3>
+                    <p>Classic wooden fences built with premium materials. Perfect for privacy and aesthetics with custom staining and finishing options.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">:</div>
+                    <h3>Iron Fence</h3>
+                    <p>Elegant wrought iron fencing adds sophistication to any property. Durable, low-maintenance, and beautifully designed.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">+</div>
+                    <h3>Chain Link Fence</h3>
+                    <p>Affordable, practical chain link fencing for residential and commercial properties. Various heights and colors available.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">#</div>
+                    <h3>Vinyl Fence</h3>
+                    <p>Modern vinyl fencing offers low-maintenance durability. Resists weather, doesn't rot, and maintains appearance for decades.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">D</div>
+                    <h3>Gate Installation</h3>
+                    <p>Custom gate installation for residential and commercial use. Electric options available for added convenience and security.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">!</div>
+                    <h3>Fence Repair</h3>
+                    <p>Expert repair services for damaged fences. We handle everything from board replacement to structural reinforcement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why" class="why-choose">
+        <div class="container">
+            <h2 class="section-title">Why Choose Buzz Custom Fence</h2>
+            <div class="why-grid">
+                <div class="why-item">
+                    <div class="why-number">20+</div>
+                    <h3>Years Experience</h3>
+                    <p>Over two decades of professional fencing expertise in Dallas and surrounding areas.</p>
+                </div>
+                <div class="why-item">
+                    <div class="why-number">1000+</div>
+                    <h3>Happy Customers</h3>
+                    <p>Thousands of satisfied clients across Dallas trust us for their fencing needs.</p>
+                </div>
+                <div class="why-item">
+                    <div class="why-number">100%</div>
+                    <h3>Satisfaction Guarantee</h3>
+                    <p>We stand behind our work with comprehensive warranties and customer satisfaction guarantees.</p>
+                </div>
+                <div class="why-item">
+                    <div class="why-number">24/7</div>
+                    <h3>Customer Support</h3>
+                    <p>Round-the-clock availability for your questions, concerns, and emergency repairs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="process" class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Our Process</h2>
+            <div class="process-timeline">
+                <div class="process-step">
+                    <div class="process-content">
+                        <h3>Free Consultation</h3>
+                        <p>Contact us for a free on-site consultation. We'll discuss your fencing needs and provide expert recommendations.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="process-content">
+                        <h3>Custom Quote</h3>
+                        <p>Receive a detailed, transparent quote with no hidden fees. We outline materials, timeline, and all costs upfront.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="process-content">
+                        <h3>Professional Installation</h3>
+                        <p>Our skilled team executes your project with precision. We handle all aspects from site prep to final touches.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="process-content">
+                        <h3>Quality Inspection</h3>
+                        <p>Every project undergoes rigorous quality checks ensuring your fence meets our high standards and your expectations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <h2 class="section-title">Customer Reviews</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">Rating: 5/5</div>
+                    <p class="review-text">"Buzz Custom Fence exceeded our expectations. The quality of their work is outstanding, and the team was professional and respectful. Highly recommended!"</p>
+                    <div class="review-author">- James Mitchell, Dallas</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">Rating: 5/5</div>
+                    <p class="review-text">"From initial consultation to final installation, everything was handled flawlessly. Our new fence looks amazing and we couldn't be happier with the results."</p>
+                    <div class="review-author">- Sarah Thompson, Arlington</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">Rating: 5/5</div>
+                    <p class="review-text">"Best fence company in Dallas. Professional crew, fair pricing, and they finished on schedule. This is a company that truly cares about customer satisfaction."</p>
+                    <div class="review-author">- Robert Chen, Plano</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get Your Free Quote</h2>
+            <div class="contact-wrapper">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Interested Service</label>
+                        <input type="text" id="service" name="service" placeholder="E.g., Wood Fence, Gate Installation">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Project Details</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Request Free Quote</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Buzz Custom Fence</h3>
+                    <p>Professional fencing solutions for residential and commercial properties throughout Dallas and North Texas.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <a href="#services">Wood Fence</a>
+                    <a href="#services">Iron Fence</a>
+                    <a href="#services">Chain Link Fence</a>
+                    <a href="#services">Vinyl Fence</a>
+                    <a href="#services">Gate Installation</a>
+                    <a href="#services">Fence Repair</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p class="footer-phone"><a href="tel:+19723704000">(972) 370-4000</a></p>
+                    <p>Dallas, TX</p>
+                    <p>Available 24/7 for emergencies</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Buzz Custom Fence. All rights reserved. Professional fencing services in Dallas, TX.</p>
+        </div>
+    </footer>
+
+    <!-- JSON-LD Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Buzz Custom Fence",
+        "image": "https://example.com/logo.png",
+        "description": "Premium custom fencing solutions in Dallas, TX. Professional fence installation, repair, and custom designs.",
+        "telephone": "+19723704000",
+        "url": "https://buzzfence.com",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Dallas",
+            "addressRegion": "TX",
+            "postalCode": "75000",
+            "addressCountry": "US"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "32.7767",
+            "longitude": "-96.7970"
+        },
+        "areaServed": {
+            "@type": "City",
+            "name": "Dallas"
+        },
+        "priceRange": "$$",
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5",
+            "reviewCount": "1000"
+        }
+    }
+    </script>
+
+    <!-- JavaScript -->
+    <script>
+        /* Intersection Observer for fade-in animations */
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .why-item, .review-card').forEach(function(element) {
+            observer.observe(element);
+        });
+
+        /* Form submission handler */
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const service = document.getElementById('service').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                if (!name || !email || !phone || !message) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    alert('Please enter a valid email address');
+                    return;
+                }
+
+                const phoneRegex = /^[\d\-\+\(\)\s]+$/;
+                if (!phoneRegex.test(phone)) {
+                    alert('Please enter a valid phone number');
+                    return;
+                }
+
+                const subject = 'New Fence Quote Request from ' + encodeURIComponent(name);
+                const body = encodeURIComponent(
+                    'Name: ' + name + '\n' +
+                    'Email: ' + email + '\n' +
+                    'Phone: ' + phone + '\n' +
+                    'Service: ' + (service || 'Not specified') + '\n\n' +
+                    'Message:\n' + message
+                );
+
+                window.location.href = 'mailto:quotes@buzzfence.com?subject=' + subject + '&body=' + body;
+
+                setTimeout(function() {
+                    contactForm.reset();
+                }, 500);
+            });
+        }
+
+        /* Smooth scroll behavior for links */
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId !== '#') {
+                    e.preventDefault();
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
